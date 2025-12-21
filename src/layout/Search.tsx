@@ -98,32 +98,48 @@ const SearchJobs = ({ setSearchedJobs }:SearchJobsProps) => {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex gap-3 p-3 justify-center "
-    >
-      <CustomInput
-        name="title"
-        type="text"
-        placeholder="Search by job title..."
-        control={control}
-        required={false}
-        className={`bg-white`}
-      />
+  onSubmit={handleSubmit(onSubmit)}
+  className="
+    flex flex-col gap-3 p-3
+    sm:flex-row sm:items-center sm:justify-center
+    w-full
+  "
+>
+  <div className="w-full sm:w-64">
+    <CustomInput
+      name="title"
+      type="text"
+      placeholder="Search by job title..."
+      control={control}
+      required={false}
+      className="bg-white w-full"
+    />
+  </div>
 
-      <CustomInput
-        name="state"
-        type="text"
-        placeholder="State (e.g. Lagos)"
-        control={control}
-        required={false}
-        className={`bg-white`}
-      />
+  <div className="w-full sm:w-48">
+    <CustomInput
+      name="state"
+      type="text"
+      placeholder="State (e.g. Lagos)"
+      control={control}
+      required={false}
+      className="bg-white w-full"
+    />
+  </div>
 
-      <CustomButton className="flex md:w-auto items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded">
-        <FaSearch />
-        {isFetching ? "Searching..." : "Search"}
-      </CustomButton>
-    </form>
+  <CustomButton
+    className="
+      w-full sm:w-auto
+      flex items-center justify-center gap-2
+      bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md transition duration-300
+      px-4 py-2 rounded
+    "
+  >
+    <FaSearch />
+    {isFetching ? "Searching..." : "Search"}
+  </CustomButton>
+</form>
+
   );
 };
 
